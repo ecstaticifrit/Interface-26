@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTERFACE 2026 | Events</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bits-blue:#003A8C;
+    --bits-dark-blue:#002B6B;
+    --bits-gold:#C9A227;
+    --bits-red:#B11226;
+    --bits-soft-red:#D23A4E;
+    --bits-light:#F5F7FA;
+    --bits-grey:#E6EAF0;
+    --text-dark:#0A0F1C;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', sans-serif;
+}
+
+body{
+    background:var(--bits-light);
+    color:var(--text-dark);
+}
+
+/* ================= NAV ================= */
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:30px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+
+    background:transparent;
+
+    /* MAGIC */
+    mix-blend-mode:difference;
+}
+
+nav .logo{
+    font-size:16px;
+    letter-spacing:2px;
+    color:white;
+    text-decoration:none;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:40px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    font-size:14px;
+    letter-spacing:1px;
+    color:white;
+    transition:0.3s ease;
+}
+
+nav ul li a:hover{
+    opacity:0.7;
+}
+
+/* ================= HERO ================= */
+
+.events-hero{
+    height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:linear-gradient(
+        135deg,
+        var(--bits-blue),
+        var(--bits-red)
+    );
+    color:white;
+    padding-top:80px;
+}
+
+.events-hero h1{
+    font-size:120px;
+    font-weight:900;
+    letter-spacing:4px;
+}
+
+.events-hero p{
+    margin-top:20px;
+    font-size:20px;
+    opacity:0.9;
+}
+
+/* ================= EVENTS GRID ================= */
+
+.events-section{
+    padding:140px 120px;
+}
+
+.events-section h2{
+    font-size:100px;
+    font-weight:900;
+    margin-bottom:80px;
+    position:relative;
+}
+
+.events-section h2::after{
+    content:"";
+    display:block;
+    width:120px;
+    height:6px;
+    margin-top:20px;
+    background:linear-gradient(to right, var(--bits-gold), var(--bits-red));
+}
+
+/* ========================
+   EDITORIAL EVENTS LAYOUT
+======================== */
+
+.events-list{
+    display:flex;
+    flex-direction:column;
+    gap:120px;
+}
+
+/* Row Layout */
+.event-row{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+/* Reverse layout */
+.event-row.reverse{
+    direction:rtl;
+}
+
+.event-row.reverse .event-details{
+    direction:ltr;
+}
+
+/* Large Image */
+.event-image-large{
+    border-radius:30px;
+    overflow:hidden;
+    height:420px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+.event-image-large img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.8s ease;
+}
+
+.event-row:hover img{
+    transform:scale(1.05);
+}
+
+/* Text Section */
+.event-details h3{
+    font-size:48px;
+    font-weight:800;
+    color:var(--bits-blue);
+    margin-bottom:30px;
+}
+
+.event-details p{
+    font-size:16px;
+    line-height:1.8;
+    color:#555;
+    margin-bottom:25px;
+    max-width:600px;
+}
+
+/* Responsive */
+@media(max-width:1000px){
+
+    .event-row{
+        grid-template-columns:1fr;
+        gap:40px;
+    }
+
+    .event-row.reverse{
+        direction:ltr;
+    }
+
+    .event-details h3{
+        font-size:34px;
+    }
+
+    .event-image-large{
+        height:300px;
+    }
+}
+
+/* ========================
+   DIRECTIONAL SCROLL + FADE
+======================== */
+
+.events-list{
+    overflow:hidden;
+}
+
+/* Initial hidden state */
+.event-image-large,
+.event-details{
+    opacity:0;
+    transition:
+        transform 0.9s cubic-bezier(0.22,1,0.36,1),
+        opacity 0.7s ease;
+}
+
+/* Default row (image left) */
+.event-row .event-image-large{
+    transform:translateX(-80px);
+}
+
+.event-row .event-details{
+    transform:translateX(80px);
+}
+
+/* Reverse row */
+.event-row.reverse .event-image-large{
+    transform:translateX(80px);
+}
+
+.event-row.reverse .event-details{
+    transform:translateX(-80px);
+}
+
+/* When visible */
+.event-row.visible .event-image-large,
+.event-row.visible .event-details{
+    transform:translateX(0);
+    opacity:1;
+}
+
+/* Parallax support */
+.event-image-large{
+    position:relative;
+    overflow:hidden;
+}
+
+.event-image-large img{
+    will-change:transform;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    margin-top:120px;
+    padding:80px;
+    text-align:center;
+    background:var(--bits-dark-blue);
+    color:var(--bits-gold);
+    font-size:14px;
+}
+
+@media(max-width:768px){
+    .events-hero h1{
+        font-size:60px;
+    }
+
+    .events-section h2{
+        font-size:50px;
+    }
+
+    .events-section{
+        padding:100px 40px;
+    }
+}
+
+.interface-footer{
+    margin-top:140px;
+    background:linear-gradient(
+        135deg,
+        var(--bits-dark-blue),
+        var(--bits-red)
+    );
+    color:white;
+    padding:120px 100px 60px 100px;
+    border-top-left-radius:40px;
+    border-top-right-radius:40px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.footer-left h2{
+    font-size:18px;
+    line-height:1.6;
+}
+
+.contact-block{
+    margin-top:40px;
+}
+
+.contact-block h3{
+    color:var(--bits-gold);
+    margin-bottom:20px;
+}
+
+.footer-icons{
+    display:flex;
+    gap:30px;
+}
+
+.footer-icon{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:2px solid white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    transition:0.3s ease;
+    cursor:pointer;
+}
+
+.footer-icon svg{
+    width:26px;
+    height:26px;
+    fill:currentColor;
+    stroke:currentColor;
+}
+
+.footer-icon:hover{
+    background:var(--bits-gold);
+    border-color:var(--bits-gold);
+    color:var(--bits-dark-blue);
+}
+
+.footer-center{
+    text-align:center;
+}
+
+.fest-name{
+    letter-spacing:6px;
+    color:var(--bits-gold);
+}
+
+.footer-right{
+    text-align:center;
+}
+
+.footer-right img{
+    width:120px;
+    margin-top:15px;
+}
+
+.footer-bottom{
+    margin-top:80px;
+    text-align:center;
+    font-size:14px;
+    color:var(--bits-gold);
+}
+
+@media(max-width:1000px){
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+}
+
+/* =======================
+   INTERFACE FOOTER
+======================= */
+
+.interface-footer{
+    background:linear-gradient(
+        135deg,
+        var(--bits-dark-blue),
+        var(--bits-red)
+    );
+    color:white;
+    padding:140px 120px 60px 120px;
+    border-top-left-radius:40px;
+    border-top-right-radius:40px;
+}
+
+.footer-container{
+    max-width:1400px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    align-items:center;
+    gap:80px;
+}
+
+/* LEFT */
+.footer-left{
+    text-align:left;
+}
+
+.footer-left h2{
+    font-size:20px;
+    line-height:1.6;
+    font-weight:500;
+    max-width:420px;
+}
+
+.contact-block{
+    margin-top:50px;
+}
+
+.contact-block h3{
+    font-size:26px;
+    margin-bottom:25px;
+    color:var(--bits-gold);
+}
+
+.footer-icons{
+    display:flex;
+    gap:30px;
+}
+
+/* ICONS */
+.footer-icon{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:2px solid white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.3s ease;
+    cursor:pointer;
+    color:white;
+}
+
+.footer-icon svg{
+    width:28px;
+    height:28px;
+    fill:currentColor;
+    stroke:currentColor;
+}
+
+.footer-icon:hover{
+    background:var(--bits-gold);
+    border-color:var(--bits-gold);
+    color:var(--bits-dark-blue);
+}
+
+/* CENTER */
+.footer-center{
+    text-align:center;
+}
+
+.fest-logo img{
+    width:220px;
+    display:block;
+    margin:0 auto 25px auto;
+}
+
+.fest-name{
+    letter-spacing:6px;
+    font-size:18px;
+    color:var(--bits-gold);
+}
+
+/* RIGHT */
+.footer-right{
+    text-align:center;
+}
+
+.footer-right p{
+    font-size:18px;
+    margin-bottom:20px;
+    color:#ccc;
+}
+
+.footer-right img{
+    width:140px;
+}
+
+/* BOTTOM */
+.footer-bottom{
+    margin-top:100px;
+    text-align:center;
+    font-size:14px;
+    color:var(--bits-gold);
+}
+
+
+/* =======================
+   RESPONSIVE
+======================= */
+
+@media(max-width:1000px){
+
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-right{
+        text-align:center;
+        margin-top:40px;
+    }
+
+    .footer-center h1{
+        font-size:40px;
+    }
+
+    .footer-icons{
+        justify-content:center;
+    }
+}
+
+.contact{
+    margin-top:60px;
+}
+
+.contact h3{
+    font-size:28px;
+    font-weight:500;
+    margin-bottom:20px;
+}
+
+.icons{
+    display:flex;
+    gap:20px;
+}
+
+.icon{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:3px solid #333;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.icon svg{
+    width:30px;
+    height:30px;
+    fill:#333;
+}
+
+.icon:hover{
+    background:#333;
+}
+
+.icon:hover svg{
+    fill:#fff;
+}
+
+.footer-center{
+    text-align:center;
+}
+
+.footer-center h4{
+    font-size:22px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.footer-center h1{
+    font-size:60px;
+    font-weight:900;
+    line-height:1.2;
+}
+
+.footer-right{
+    text-align:right;
+}
+
+.footer-right p{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.footer-right img{
+    width:120px;
+}
+
+@media(max-width:1000px){
+    .footer-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-right{
+        text-align:center;
+    }
+
+    .footer-center h1{
+        font-size:40px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">INTERFACE</a>
+    <ul>
+        <li><a href="index.html#intro">EVENTS</a></li>
+        <li><a href="index.html#team">SPONSORS</a></li>
+        <li><a href="index.html#gallery">GALLERY</a></li>
+        <li><a href="index.html#team">DIRECTIONS</a></li>
+        <li><a href="index.html#team">OUR TEAM</a></li>
+    </ul>
+</nav>
+
+
+<section class="events-hero">
+    <div>
+        <h1>EVENTS</h1>
+        <p>Strategy. Innovation. Competition. Experience INTERFACE 2026.</p>
+    </div>
+</section>
+
+<section class="events-section">
+    <h2>Flagship Events</h2>
+
+    <div class="events-list">
+
+    <!-- EVENT 1 -->
+    <div class="event-row">
+        <div class="event-image-large">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+        </div>
+
+        <div class="event-details">
+            <h3>Enigmatic Enclave</h3>
+
+            <p>
+                Enigmatic Enclave is a high-intensity strategic simulation designed to test decision-making under pressure. 
+                Participants will navigate market disruptions, negotiate partnerships, and respond to real-time business challenges.
+            </p>
+
+            <p>
+                This flagship competition brings together analytical thinking, leadership, and adaptability in a dynamic environment.
+                Judged by industry professionals and alumni, it promises unmatched exposure and experience.
+            </p>
+
+            <a href="#" class="event-btn">Register Now</a>
+        </div>
+    </div>
+
+
+    <!-- EVENT 2 (Reversed Layout) -->
+    <div class="event-row reverse">
+        <div class="event-image-large">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94">
+        </div>
+
+        <div class="event-details">
+            <h3>Product Paradox</h3>
+
+            <p>
+                Product Paradox challenges participants to design, position, and defend innovative products in a competitive landscape.
+                From ideation to go-to-market strategy, teams must demonstrate clarity of thought and execution excellence.
+            </p>
+
+            <p>
+                With live pitching rounds and strategic questioning, this event pushes creativity beyond boundaries.
+            </p>
+
+            <a href="#" class="event-btn">Register Now</a>
+        </div>
+    </div>
+
+
+    <!-- EVENT 3 -->
+    <div class="event-row">
+        <div class="event-image-large">
+            <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754">
+        </div>
+
+        <div class="event-details">
+            <h3>InnoMUN</h3>
+
+            <p>
+                InnoMUN blends diplomacy with business strategy. Participants deliberate global challenges 
+                while incorporating economic and corporate perspectives.
+            </p>
+
+            <p>
+                A platform for articulate thinkers and bold leaders, InnoMUN fosters critical dialogue and innovative resolution frameworks.
+            </p>
+
+            <a href="#" class="event-btn">Register Now</a>
+        </div>
+    </div>
+
+</div>
+
+</section>
+
+<footer class="interface-footer">
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-left">
+            <h2>
+                OUR MANAGEMENT FEST IS A MOSAIC OF STRATEGY, INNOVATION AND LEADERSHIP, WHERE IDEAS EVOLVE AND MEMORIES ARE MADE
+            </h2>
+
+            <div class="contact-block">
+                <h3>Contact us</h3>
+
+                <div class="footer-icons">
+                    <!-- Facebook -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35C.595 0 0 .593 0 1.326v21.348C0 23.407.595 24 1.325 24H12.82V14.708h-3.41v-3.62h3.41V8.413c0-3.38 2.064-5.218 5.078-5.218 1.443 0 2.683.107 3.044.155v3.53h-2.088c-1.637 0-1.953.778-1.953 1.918v2.513h3.905l-.509 3.62h-3.396V24h6.66C23.406 24 24 23.407 24 22.674V1.326C24 .593 23.406 0 22.675 0z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="5" ry="5"
+                                fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            <circle cx="12" cy="12" r="4"
+                                    fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            <circle cx="17.5" cy="6.5" r="1.2"
+                                    fill="currentColor"/>
+                        </svg>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
+                        </svg>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.94 11.94 0 0012.06 0C5.5 0 .06 5.44.06 12c0 2.11.55 4.17 1.6 5.98L0 24l6.18-1.62A11.93 11.93 0 0012.06 24c6.56 0 12-5.44 12-12 0-3.2-1.25-6.21-3.54-8.52zM12.06 21.8c-1.86 0-3.68-.5-5.26-1.45l-.38-.22-3.67.96.98-3.58-.25-.37A9.8 9.8 0 012.26 12c0-5.39 4.39-9.78 9.8-9.78 2.62 0 5.09 1.02 6.94 2.87A9.77 9.77 0 0121.86 12c0 5.39-4.39 9.8-9.8 9.8zm5.38-7.34c-.29-.14-1.72-.85-1.99-.95-.27-.1-.47-.14-.67.14-.19.29-.77.95-.95 1.14-.17.19-.35.21-.64.07-.29-.14-1.23-.45-2.35-1.44-.87-.77-1.46-1.72-1.63-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.35.43-.52.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43 0 1.43 1.02 2.81 1.17 3 .14.19 2.02 3.08 4.89 4.32.68.29 1.21.46 1.62.59.68.22 1.3.19 1.79.12.55-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33z"/>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CENTER -->
+        <div class="footer-center">
+
+            <!-- FEST LOGO SPACE -->
+            <div class="fest-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/BITS_Pilani-Logo.svg/1280px-BITS_Pilani-Logo.svg.png" alt="INTERFACE Logo">
+            </div>
+
+            <p class="fest-name">INTERFACE 2026</p>
+
+            
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="footer-right">
+            <p>Powered By</p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Sponsor Logo">
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        Handcrafted with ♥ by The Tech Geeks Club ~ © 2026 INTERFACE | Department of Management | BITS Pilani
+    </div>
+
+</footer>
+
+<script>
+
+/* ==========================
+   SCROLL REVEAL + FADE OUT
+========================== */
+
+const rows = document.querySelectorAll('.event-row');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+        } else {
+            entry.target.classList.remove('visible'); // fade out when leaving
+        }
+    });
+},{
+    threshold:0.35
+});
+
+rows.forEach(row => observer.observe(row));
+
+
+/* ==========================
+   IMAGE PARALLAX EFFECT
+========================== */
+
+window.addEventListener('scroll', () => {
+
+    rows.forEach(row => {
+
+        const image = row.querySelector('.event-image-large img');
+        const rect = row.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        if(rect.top < windowHeight && rect.bottom > 0){
+
+            // Calculate how far element is in viewport
+            const scrollProgress = rect.top / windowHeight;
+
+            // Subtle movement
+            const parallaxOffset = scrollProgress * 40;
+
+            image.style.transform = `translateY(${parallaxOffset}px) scale(1.08)`;
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
