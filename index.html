@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTERFACE 2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', sans-serif;
+}
+
+html{ scroll-behavior:smooth; }
+
+body{
+    background:var(--bits-light);
+    color:var(--text-dark);
+    overflow-x:hidden;
+}
+
+:root{
+    --bits-blue:#003A8C;
+    --bits-dark-blue:#002B6B;
+    --bits-gold:#C9A227;
+    --bits-red:#B11226;
+    --bits-soft-red:#D23A4E;
+    --bits-light:#F5F7FA;
+    --bits-grey:#E6EAF0;
+    --text-dark:#0A0F1C;
+}
+
+/* NAV */
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:30px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:opacity 0.5s ease, visibility 0.5s ease;
+
+    /* Important for blend mode to work correctly */
+    background:transparent;
+}
+
+/* NAV when visible */
+nav.nav-visible{
+    opacity:1;
+    visibility:visible;
+
+    /* Adaptive color magic */
+    mix-blend-mode:difference;
+}
+
+/* Logo + Links */
+nav .logo{
+    font-size:16px;
+    letter-spacing:2px;
+    color:white;   /* Must stay white for blend mode */
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:40px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    font-size:14px;
+    letter-spacing:1px;
+    color:white;   /* Must stay white for blend mode */
+    transition:opacity 0.3s ease;
+}
+
+/* Optional subtle hover */
+nav ul li a:hover{
+    color:var(--bits-gold);
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    color:white;
+}
+
+.video-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-2;
+}
+
+.video-bg iframe{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:177.77vh;
+    height:100vh;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(
+        to bottom,
+        rgba(0,58,140,0.6),
+        rgba(177,18,38,0.6));
+    z-index:-1;
+}
+
+.hero-title{
+    font-size:150px;
+    font-weight:900;
+    letter-spacing:5px;
+    transition:opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* INTRO */
+.intro{
+    padding:180px 100px 220px 100px;  /* more bottom spacing */
+    position:relative;
+    overflow:visible;  /* allow background text to breathe */
+    min-height:100vh;
+}
+
+/* MULTI FLOW TEXT RIVERS */
+.flow-text{
+    position:absolute;
+    white-space:nowrap;
+    font-weight:900;
+    pointer-events:none;
+    left:0;
+    width:200%;
+}
+
+.flow1{
+    top:20%;
+    font-size:220px;
+    color:rgba(201,162,39,0.08);
+    animation:flowLeft 40s linear infinite;
+}
+
+.flow2{
+    top:45%;
+    font-size:200px;
+    color:rgba(177,18,38,0.06);
+    animation:flowRight 35s linear infinite;
+}
+
+.flow3{
+    top:70%;
+    font-size:240px;
+    color:rgba(0,0,0,0.03);
+    animation:flowLeft 50s linear infinite;
+}
+
+@keyframes flowLeft{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+@keyframes flowRight{
+    0%{ transform:translateX(-50%); }
+    100%{ transform:translateX(0); }
+}
+
+/* Header Layout */
+.intro-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:60px;
+    position:relative;
+    z-index:2;
+}
+
+.intro h2{
+    font-size:150px;
+    font-weight:900;
+    line-height:0.9;
+}
+
+/* BIG GALLERY PANEL */
+.gallery-btn{
+    width:380px;
+    height:280px;
+    background:linear-gradient(
+        135deg,
+        var(--bits-blue),
+        var(--bits-red)
+    );
+    color:white;
+    border-radius:30px;
+    padding:50px;
+    cursor:pointer;
+    position:relative;
+    transition:0.4s;
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-start;
+}
+
+.gallery-btn:hover{
+    transform:translateY(-12px) scale(1.03);
+    background:linear-gradient(
+        135deg,
+        var(--bits-dark-blue),
+        var(--bits-soft-red)
+    );
+
+}
+
+.gallery-btn h3{
+    font-size:34px;
+    font-weight:500;
+}
+
+.gallery-btn span{
+    position:absolute;
+    bottom:40px;
+    right:40px;
+    font-size:40px;
+}
+
+/* INTRO TEXT */
+.intro p{
+    margin-top:60px;
+    max-width:800px;
+    font-size:18px;
+    position:relative;
+    z-index:2;
+}
+
+/* GALLERY */
+.gallery{
+    padding:120px 100px;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(400px,1fr));
+    gap:40px;
+}
+
+.gallery-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.gallery-card img{
+    width:100%;
+    display:block;
+    transition:0.5s;
+}
+
+.gallery-card:hover img{
+    transform:scale(1.1);
+}
+
+.gallery-card .label{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    color:white;
+    font-size:28px;
+}
+
+/* =======================
+   HIGHLIGHTS COLLAGE
+======================= */
+
+.highlights{
+    padding:160px 100px;
+    background:var(--bits-blue);
+    color:white;
+    position:relative;
+}
+
+.highlights h2{
+    font-size:120px;
+    font-weight:900;
+    margin-bottom:100px;
+}
+
+/* Collage Layout */
+.highlights-grid{
+    display:grid;
+    grid-template-columns:1.2fr 0.8fr 1fr;
+    grid-auto-rows:320px;
+    gap:30px;
+}
+
+/* Individual Cards */
+.highlight-card{
+    background:rgba(255,255,255,0.05);
+    position:relative;
+    overflow:hidden;
+    border-radius:30px;
+    cursor:pointer;
+    transition:all 0.5s ease;
+}
+
+.highlight-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform 0.8s ease;
+}
+
+/* Overlay Label */
+.highlight-card::after{
+    content:attr(data-title);
+    position:absolute;
+    bottom:30px;
+    left:30px;
+    font-size:28px;
+    font-weight:600;
+    color:white;
+    z-index:2;
+    transition:all 0.4s ease;
+}
+
+/* Dark overlay */
+.highlight-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%);
+    z-index:1;
+    transition:0.4s ease;
+}
+
+/* Hover Animation */
+.highlight-card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 20px 40px rgba(177,18,38,0.4);
+}
+
+.highlight-card:hover img{
+    transform:scale(1.1);
+}
+
+.highlight-card:hover::before{
+    background:linear-gradient(to top, rgba(0,0,0,0.8), transparent 60%);
+}
+
+/* Asymmetrical sizing */
+.highlight-card.large{
+    grid-row:span 2;
+}
+
+.highlight-card.wide{
+    grid-column:span 2;
+}
+
+/* Responsive */
+@media(max-width:1000px){
+    .highlights-grid{
+        grid-template-columns:1fr 1fr;
+        grid-auto-rows:250px;
+    }
+
+    .highlight-card.large{
+        grid-row:span 1;
+    }
+
+    .highlight-card.wide{
+        grid-column:span 2;
+    }
+}
+
+@media(max-width:768px){
+    .highlights h2{
+        font-size:60px;
+    }
+
+    .highlights-grid{
+        grid-template-columns:1fr;
+    }
+
+    .highlight-card.wide{
+        grid-column:span 1;
+    }
+}
+
+
+/* TEAM */
+.team{
+    padding:120px 100px;
+}
+
+.team h2{
+    font-size:80px;
+    font-weight:900;
+    margin-bottom:60px;
+}
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.team-card img{
+    width:100%;
+    border-radius:20px;
+}
+
+.team-card h4{
+    margin-top:15px;
+    font-size:20px;
+}
+
+.team-card p{
+    font-size:14px;
+    color:#777;
+}
+
+/* FOOTER */
+footer{
+    padding:100px 80px;
+    background:#e9e9e9;
+    text-align:center;
+}
+
+footer h3{
+    font-size:40px;
+}
+
+footer p{
+    margin-top:20px;
+    color:#555;
+}
+
+@media(max-width:1000px){
+    .intro-header{
+        flex-direction:column;
+    }
+    .gallery-btn{
+        width:100%;
+        height:200px;
+    }
+}
+
+@media(max-width:768px){
+    .hero-title{ font-size:60px; }
+    .intro h2{ font-size:60px; }
+}
+
+/* =======================
+   INTERFACE FOOTER
+======================= */
+
+.interface-footer{
+    background:linear-gradient(
+        135deg,
+        var(--bits-dark-blue),
+        var(--bits-red)
+    );
+    color:white;
+    padding:140px 120px 60px 120px;
+    border-top-left-radius:40px;
+    border-top-right-radius:40px;
+}
+
+.footer-container{
+    max-width:1400px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    align-items:center;
+    gap:80px;
+}
+
+/* LEFT */
+.footer-left{
+    text-align:left;
+}
+
+.footer-left h2{
+    font-size:20px;
+    line-height:1.6;
+    font-weight:500;
+    max-width:420px;
+}
+
+.contact-block{
+    margin-top:50px;
+}
+
+.contact-block h3{
+    font-size:26px;
+    margin-bottom:25px;
+    color:var(--bits-gold);
+}
+
+.footer-icons{
+    display:flex;
+    gap:30px;
+}
+
+/* ICONS */
+.footer-icon{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:2px solid white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:all 0.3s ease;
+    cursor:pointer;
+    color:white;
+}
+
+.footer-icon svg{
+    width:28px;
+    height:28px;
+    fill:currentColor;
+    stroke:currentColor;
+}
+
+.footer-icon:hover{
+    background:var(--bits-gold);
+    border-color:var(--bits-gold);
+    color:var(--bits-dark-blue);
+}
+
+/* CENTER */
+.footer-center{
+    text-align:center;
+}
+
+.fest-logo img{
+    width:220px;
+    display:block;
+    margin:0 auto 25px auto;
+}
+
+.fest-name{
+    letter-spacing:6px;
+    font-size:18px;
+    color:var(--bits-gold);
+}
+
+/* RIGHT */
+.footer-right{
+    text-align:center;
+}
+
+.footer-right p{
+    font-size:18px;
+    margin-bottom:20px;
+    color:#ccc;
+}
+
+.footer-right img{
+    width:140px;
+}
+
+/* BOTTOM */
+.footer-bottom{
+    margin-top:100px;
+    text-align:center;
+    font-size:14px;
+    color:var(--bits-gold);
+}
+
+
+/* =======================
+   RESPONSIVE
+======================= */
+
+@media(max-width:1000px){
+
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-right{
+        text-align:center;
+        margin-top:40px;
+    }
+
+    .footer-center h1{
+        font-size:40px;
+    }
+
+    .footer-icons{
+        justify-content:center;
+    }
+}
+
+.contact{
+    margin-top:60px;
+}
+
+.contact h3{
+    font-size:28px;
+    font-weight:500;
+    margin-bottom:20px;
+}
+
+.icons{
+    display:flex;
+    gap:20px;
+}
+
+.icon{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    border:3px solid #333;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:all 0.3s ease;
+}
+
+.icon svg{
+    width:30px;
+    height:30px;
+    fill:#333;
+}
+
+.icon:hover{
+    background:#333;
+}
+
+.icon:hover svg{
+    fill:#fff;
+}
+
+.footer-center{
+    text-align:center;
+}
+
+.footer-center h4{
+    font-size:22px;
+    letter-spacing:3px;
+    margin-bottom:20px;
+}
+
+.footer-center h1{
+    font-size:60px;
+    font-weight:900;
+    line-height:1.2;
+}
+
+.footer-right{
+    text-align:right;
+}
+
+.footer-right p{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.footer-right img{
+    width:120px;
+}
+
+@media(max-width:1000px){
+    .footer-grid{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .footer-right{
+        text-align:center;
+    }
+
+    .footer-center h1{
+        font-size:40px;
+    }
+}
+
+
+/* =======================
+   EVENTS CAROUSEL
+======================= */
+
+.events{
+    padding:140px 100px;
+    background:var(--bits-grey);
+}
+
+.events h2{
+    font-size:120px;
+    font-weight:900;
+    margin-bottom:80px;
+}
+
+/* Carousel Container */
+.carousel{
+    overflow:hidden;
+    position:relative;
+}
+
+.carousel-track{
+    display:flex;
+    gap:40px;
+    animation:scrollCarousel 20s linear infinite;
+}
+
+/* Slide */
+.carousel-slide{
+    min-width:500px;
+    position:relative;
+    border-radius:25px;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.carousel-slide img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+    transition:transform 0.6s ease;
+}
+
+.carousel-slide:hover img{
+    transform:scale(1.05);
+}
+
+/* Label */
+.event-label{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    color:white;
+    font-size:28px;
+    font-weight:600;
+    z-index:2;
+}
+
+/* Gradient Overlay */
+.carousel-slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.6), transparent 60%);
+}
+
+/* Animation */
+@keyframes scrollCarousel{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+/* Duplicate content illusion for infinite loop */
+.carousel-track{
+    width:max-content;
+}
+
+/* Responsive */
+@media(max-width:1000px){
+    .carousel-slide{
+        min-width:350px;
+    }
+
+    .events h2{
+        font-size:70px;
+    }
+}
+
+@media(max-width:768px){
+    .carousel-slide{
+        min-width:280px;
+    }
+}
+
+/* =======================
+   SPONSORS SECTION
+======================= */
+
+.sponsors{
+    padding:140px 100px;
+    background:#ffffff;
+    text-align:center; /* Center all text by default */
+}
+
+.sponsors h2{
+    color:var(--bits-blue);
+    font-size:120px;
+    font-weight:900;
+    margin-bottom:100px;
+}
+
+.sponsor-tier{
+    margin-bottom:100px;
+}
+
+.sponsor-tier h3{
+    font-size:32px;
+    margin-bottom:40px;
+    color:#555;
+}
+
+/* Rows */
+.sponsor-row{
+    display:flex;
+    justify-content:center;   /* CENTER LOGOS */
+    align-items:center;
+    gap:80px;
+    flex-wrap:wrap;
+}
+
+.sponsor-row img{
+    height:80px;
+    object-fit:contain;
+    filter:grayscale(100%);
+    opacity:0.8;
+    transition:all 0.4s ease;
+}
+
+.sponsor-row img:hover{
+    filter:grayscale(0%);
+    opacity:1;
+    transform:scale(1.08);
+}
+
+/* Title sponsor bigger */
+.title-logo{
+    height:150px !important;
+}
+
+/* Smaller tier */
+.sponsor-row.small img{
+    height:60px;
+}
+
+/* =======================
+   PREVIOUS SPONSORS CAROUSEL
+======================= */
+
+.previous-sponsors{
+    margin-top:140px;
+    text-align:center;
+}
+
+.previous-sponsors h3{
+    font-size:28px;
+    margin-bottom:40px;
+}
+
+.mini-carousel{
+    overflow:hidden;
+}
+
+.mini-track{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:100px;
+    animation:miniScroll 25s linear infinite;
+    width:max-content;
+    margin:0 auto;
+}
+
+.mini-track img{
+    height:45px;
+    opacity:0.7;
+    filter:grayscale(100%);
+    transition:0.3s ease;
+}
+
+.mini-track img:hover{
+    opacity:1;
+    filter:grayscale(0%);
+}
+
+@keyframes miniScroll{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+/* Responsive */
+@media(max-width:1000px){
+    .sponsors h2{
+        font-size:60px;
+    }
+
+    .sponsor-row{
+        gap:50px;
+    }
+}
+
+.events h2::after,
+.highlights h2::after,
+.sponsors h2::after{
+    content:"";
+    display:block;
+    width:120px;
+    height:6px;
+    margin-top:20px;
+    background:linear-gradient(to right, var(--bits-gold), var(--bits-red));
+}
+
+
+
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">INTERFACE</div>
+    <ul>
+        <li><a href="events.html">EVENTS</a></li>
+        <li><a href="#team">SPONSORS</a></li>
+        <li><a href="#gallery">GALLERY</a></li>
+        <li><a href="#team">DIRECTIONS</a></li>
+        <li><a href="#team">OUR TEAM</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="video-bg">
+        <iframe 
+            src="https://player.vimeo.com/video/93483428?background=1&autoplay=1&loop=1&muted=1&title=0&byline=0&portrait=0"
+            frameborder="0"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <h2 class="hero-title" id="heroTitle">INTERFACE</h2>
+</section>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+
+    <!-- Flowing Rivers -->
+    <div class="flow-text flow1">
+        INTERFACE 2026 — INTERFACE 2026 — INTERFACE 2026 —
+    </div>
+
+    <div class="flow-text flow2">
+        INTERFACE 2026 — INTERFACE 2026 — INTERFACE 2026 —
+    </div>
+
+    <div class="flow-text flow3">
+        INTERFACE 2026 — INTERFACE 2026 — INTERFACE 2026 —
+    </div>
+
+    <div class="intro-header">
+        <h2>INTERFACE<br>2026</h2>
+
+        <div class="gallery-btn" onclick="scrollToGallery()">
+            <h3>Gallery</h3>
+            <span>↗</span>
+        </div>
+    </div>
+
+    <p>
+        INTERFACE is the flagship management fest of the Department of Management, BITS Pilani.
+        A celebration of leadership, strategy, culture, and innovation — uniting talent from across India.
+    </p>
+
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events">
+
+    <h2>EVENTS</h2>
+
+    <div class="carousel">
+        <div class="carousel-track">
+
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94">
+                <div class="event-label">Enigmatic Enclave</div>
+            </div>
+
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754">
+                <div class="event-label">Product Paradox</div>
+            </div>
+
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754">
+                <div class="event-label">InnoMUN</div>
+            </div>
+
+            <div class="carousel-slide">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+                <div class="event-label">Speaker Session</div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- HIGHLIGHTS -->
+<section class="highlights" id="gallery">
+
+    <h2>HIGHLIGHTS</h2>
+
+    <div class="highlights-grid">
+
+        <div class="highlight-card large" data-title="Pro Night">
+            <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063">
+        </div>
+
+        <div class="highlight-card" data-title="Comedy Night">
+            <img src="https://images.unsplash.com/photo-1527224538127-2104bb71c51b">
+        </div>
+
+        <div class="highlight-card wide" data-title="Case Competition">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+        </div>
+
+        <div class="highlight-card" data-title="Speaker Session">
+            <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754">
+        </div>
+
+        <div class="highlight-card large" data-title="Networking Night">
+            <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SPONSORS -->
+<section class="sponsors" id="team">
+
+    <h2>SPONSORS</h2>
+
+    <!-- TITLE SPONSOR -->
+    <div class="sponsor-tier title-tier">
+        <h3>Title Sponsor</h3>
+        <div class="sponsor-row center">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" class="title-logo">
+        </div>
+    </div>
+
+    <!-- GOLD SPONSORS -->
+    <div class="sponsor-tier">
+        <h3>Gold Sponsors</h3>
+        <div class="sponsor-row">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+        </div>
+    </div>
+
+    <!-- SILVER SPONSORS -->
+    <div class="sponsor-tier">
+        <h3>Silver Sponsors</h3>
+        <div class="sponsor-row small">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+        </div>
+    </div>
+
+    <!-- PREVIOUS SPONSORS CAROUSEL -->
+    <div class="previous-sponsors">
+        <h3>Previous Sponsors</h3>
+        <div class="mini-carousel">
+            <div class="mini-track">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+                <!-- Duplicate for seamless loop -->
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg">
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+<footer class="interface-footer">
+
+    <div class="footer-container">
+
+        <!-- LEFT -->
+        <div class="footer-left">
+            <h2>
+                OUR MANAGEMENT FEST IS A MOSAIC OF STRATEGY, INNOVATION AND LEADERSHIP, WHERE IDEAS EVOLVE AND MEMORIES ARE MADE
+            </h2>
+
+            <div class="contact-block">
+                <h3>Contact us</h3>
+
+                <div class="footer-icons">
+                    <!-- Facebook -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22.675 0h-21.35C.595 0 0 .593 0 1.326v21.348C0 23.407.595 24 1.325 24H12.82V14.708h-3.41v-3.62h3.41V8.413c0-3.38 2.064-5.218 5.078-5.218 1.443 0 2.683.107 3.044.155v3.53h-2.088c-1.637 0-1.953.778-1.953 1.918v2.513h3.905l-.509 3.62h-3.396V24h6.66C23.406 24 24 23.407 24 22.674V1.326C24 .593 23.406 0 22.675 0z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="5" ry="5"
+                                fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            <circle cx="12" cy="12" r="4"
+                                    fill="none" stroke="currentColor" stroke-width="1.8"/>
+                            <circle cx="17.5" cy="6.5" r="1.2"
+                                    fill="currentColor"/>
+                        </svg>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
+                        </svg>
+                    </div>
+
+                    <!-- WhatsApp -->
+                    <div class="footer-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.94 11.94 0 0012.06 0C5.5 0 .06 5.44.06 12c0 2.11.55 4.17 1.6 5.98L0 24l6.18-1.62A11.93 11.93 0 0012.06 24c6.56 0 12-5.44 12-12 0-3.2-1.25-6.21-3.54-8.52zM12.06 21.8c-1.86 0-3.68-.5-5.26-1.45l-.38-.22-3.67.96.98-3.58-.25-.37A9.8 9.8 0 012.26 12c0-5.39 4.39-9.78 9.8-9.78 2.62 0 5.09 1.02 6.94 2.87A9.77 9.77 0 0121.86 12c0 5.39-4.39 9.8-9.8 9.8zm5.38-7.34c-.29-.14-1.72-.85-1.99-.95-.27-.1-.47-.14-.67.14-.19.29-.77.95-.95 1.14-.17.19-.35.21-.64.07-.29-.14-1.23-.45-2.35-1.44-.87-.77-1.46-1.72-1.63-2.01-.17-.29-.02-.45.13-.59.13-.13.29-.35.43-.52.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43 0 1.43 1.02 2.81 1.17 3 .14.19 2.02 3.08 4.89 4.32.68.29 1.21.46 1.62.59.68.22 1.3.19 1.79.12.55-.08 1.72-.7 1.96-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.33z"/>
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CENTER -->
+        <div class="footer-center">
+
+            <!-- FEST LOGO SPACE -->
+            <div class="fest-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/d3/BITS_Pilani-Logo.svg/1280px-BITS_Pilani-Logo.svg.png" alt="INTERFACE Logo">
+            </div>
+
+            <p class="fest-name">INTERFACE 2026</p>
+
+            
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="footer-right">
+            <p>Powered By</p>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Sponsor Logo">
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        Handcrafted with ♥ by The Tech Geeks Club ~ © 2026 INTERFACE | Department of Management | BITS Pilani
+    </div>
+
+</footer>
+
+
+
+<script>
+
+/* HERO TEXT SCROLL EFFECT */
+window.addEventListener("scroll", function(){
+    const hero = document.getElementById("heroTitle");
+    let scroll = window.scrollY;
+
+    hero.style.opacity = 1 - scroll/400;
+    hero.style.transform = `scale(${1 + scroll/3000})`;
+});
+
+/* NAV SHOW ON INTRO */
+const nav = document.querySelector("nav");
+const intro = document.getElementById("intro");
+
+window.addEventListener("scroll", function(){
+
+    const introTop = intro.getBoundingClientRect().top;
+
+    if(introTop <= 100){
+        nav.classList.add("nav-visible");
+    } else {
+        nav.classList.remove("nav-visible");
+    }
+});
+
+/* GALLERY BUTTON */
+function scrollToGallery(){
+    document.getElementById("gallery").scrollIntoView({behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>
